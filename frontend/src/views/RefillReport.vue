@@ -2,28 +2,16 @@
   <page-layout title="What to refill">
     <template #chips>
       <v-chip variant="flat" color="primary-tonal" class="font-weight-bold text-tabular">
-        {{ rootStore.reimsSiteName }} · {{ glassesStore.freeSkus.toLocaleString('en-US') }} free
-        SKUs
+        {{ glassesStore.freeSkus.toLocaleString('en-US') }} free SKUs
       </v-chip>
       <v-chip variant="tonal" :prepend-icon="mdiFlaskOutline">Experimental</v-chip>
     </template>
     <v-col cols="12" lg="8">
       <page-card title="Glasses to look for" :icon="mdiFormatListChecks" tone="marigold">
-        <template #header>
-          <v-chip size="small" variant="tonal" color="success" :prepend-icon="mdiCircleMedium">
-            Live
-          </v-chip>
-        </template>
-
-        <div class="px-6 pt-5 pb-5 text-body-large">
-          <p class="ma-0">
-            Fill the free SKUs with these, top first. They fit patients who found nothing in today's
-            stock at past campaigns, the top ones the most patients.
-            <a :href="docsUrl" target="_blank" rel="noopener noreferrer" class="text-primary">
-              How this works
-            </a>
-          </p>
-        </div>
+        <p class="px-6 py-5 ma-0 text-body-large">
+          Pick every row, top first. Each fits past patients who would find nothing in today's
+          stock.
+        </p>
 
         <div v-if="error" class="px-6 pb-6">
           <v-alert type="error" variant="tonal" density="comfortable">
@@ -34,45 +22,80 @@
         <p v-else-if="glassesStore.freeSkus === 0" class="px-6 pb-6 ma-0 text-body-large">
           There are no free SKUs, so there is nothing to refill.
         </p>
-        <div v-else role="list" class="border-t">
-          <div
-            class="d-flex justify-space-between px-6 py-2 border-b bg-surface-light text-label-large text-medium-emphasis"
-            aria-hidden="true"
+        <v-table v-else class="border-t">
+          <thead>
+            <tr>
+              <th class="text-left bg-surface-muted text-medium-emphasis font-weight-bold pl-6">
+                Look for, most helpful first
+              </th>
+              <th class="text-right bg-surface-muted text-medium-emphasis font-weight-bold pr-6">
+                Pairs
+              </th>
+            </tr>
+          </thead>
+          <tbody class="text-body-large">
+            <tr v-for="(rule, idx) in plan.rules" :key="idx">
+              <td class="pl-6">
+                <div class="d-flex align-center ga-4 py-3">
+                  <v-avatar color="marigold-tonal" size="32" class="text-marigold font-weight-bold">
+                    {{ idx + 1 }}
+                  </v-avatar>
+                  {{ describe(rule) }}
+                </div>
+              </td>
+              <td class="text-right pr-6 text-title-large font-weight-bold text-tabular">
+                {{ rule.pairs }}
+              </td>
+            </tr>
+            <tr v-if="plan.rest > 0">
+              <td class="pl-6">
+                <div class="d-flex align-center ga-4 py-3">
+                  <v-avatar color="surface-muted" size="32" class="text-medium-emphasis">
+                    <v-icon :icon="mdiDotsHorizontal" />
+                  </v-avatar>
+                  {{
+                    plan.rules.length
+                      ? 'Any other glasses'
+                      : 'Any glasses, stock fits every past patient'
+                  }}
+                </div>
+              </td>
+              <td class="text-right pr-6 text-title-large font-weight-bold text-tabular">
+                {{ plan.rest }}
+              </td>
+            </tr>
+          </tbody>
+        </v-table>
+        <template #footer>
+          <span class="d-flex align-center ga-2 text-body-medium text-medium-emphasis">
+            <v-icon :icon="mdiAutorenew" size="18" />
+            Worked out from past campaigns, updates as stock changes
+          </span>
+          <v-spacer />
+          <v-btn
+            variant="text"
+            color="primary"
+            :append-icon="mdiOpenInNew"
+            :href="docsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <span>Look for</span>
-            <span>Pairs</span>
-          </div>
-          <div
-            v-for="(row, idx) in rows"
-            :key="idx"
-            role="listitem"
-            class="d-flex align-center ga-4 px-6 py-4"
-            :class="{ 'border-b': idx < rows.length - 1 }"
-          >
-            <v-avatar
-              v-if="row.number"
-              color="marigold-tonal"
-              size="32"
-              class="text-marigold font-weight-bold"
-            >
-              {{ row.number }}
-            </v-avatar>
-            <v-avatar v-else color="surface-muted" size="32" class="text-medium-emphasis">
-              <v-icon :icon="mdiDotsHorizontal" />
-            </v-avatar>
-            <p class="flex-1-1 text-body-large ma-0">{{ row.text }}</p>
-            <p class="text-title-large font-weight-bold text-no-wrap text-tabular ma-0">
-              {{ row.pairs }}
-            </p>
-          </div>
-        </div>
+            How this works
+          </v-btn>
+        </template>
       </page-card>
     </v-col>
   </page-layout>
 </template>
 
 <script setup lang="ts">
-import { mdiCircleMedium, mdiDotsHorizontal, mdiFlaskOutline, mdiFormatListChecks } from '@mdi/js'
+import {
+  mdiAutorenew,
+  mdiDotsHorizontal,
+  mdiFlaskOutline,
+  mdiFormatListChecks,
+  mdiOpenInNew,
+} from '@mdi/js'
 import PageLayout from '@/components/PageLayout.vue'
 import PageCard from '@/components/PageCard.vue'
 import { useGlassesStore } from '@/stores/glasses'
@@ -139,23 +162,6 @@ watch(
   () => active.value && load(),
 )
 watch([past, () => glassesStore.allGlasses], calculate)
-
-const rows = computed(() => {
-  if (!plan.value) return []
-  const { rules, rest } = plan.value
-  return [
-    ...rules.map((rule, i) => ({ number: i + 1, text: describe(rule), pairs: rule.pairs })),
-    ...(rest > 0
-      ? [
-          {
-            number: 0,
-            text: rules.length ? 'Any other glasses' : 'Any glasses, stock fits every past patient',
-            pairs: rest,
-          },
-        ]
-      : []),
-  ]
-})
 
 function cylinderText([c0, c1]: [number, number]) {
   const from = displayDiopter(c0 === 0 ? 0 : -(cylinderBands[c0 - 1] + 0.25))
