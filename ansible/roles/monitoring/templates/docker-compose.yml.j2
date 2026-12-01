@@ -29,7 +29,7 @@ services:
           memory: 512M
 
   prometheus:
-    image: prom/prometheus:v3.15.1@sha256:fa3302279710be2f21a8301ec17a8b4f2301fd829bd113839b3b6b02b6f191a2
+    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
     restart: unless-stopped
     networks:
       - monitoring
@@ -44,7 +44,7 @@ services:
           memory: 512M
 
   node_exporter:
-    image: prom/node-exporter:v1.12.1@sha256:1b4e4438faca4dd7e001dd445d161a4a2091b0fededa84093b3a8dfeae1f1be0
+    image: prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe
     restart: unless-stopped
     # host network so netdev sees the real interfaces instead of the container's
     network_mode: host
@@ -98,7 +98,7 @@ services:
 
   # compose only restarts containers that exit, this restarts unhealthy ones on the whole host
   autoheal:
-    image: willfarrell/autoheal:latest@sha256:53320121f32db551b8e19cdd5ff28eb1e5cece62845cc46683d4479b6a58b77e
+    image: willfarrell/autoheal:latest@sha256:a3a8d26e8605146ce9c8a16dbd82efe2a6353c0dfa7d43549424c310ad2f9a56
     restart: unless-stopped
     network_mode: none
     environment:
