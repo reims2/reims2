@@ -76,6 +76,16 @@
     update_cache: true
     cache_valid_time: 86400 # One day
     autoremove: true
+  register: setup_apt_upgrade
+
+# a Docker upgrade recreates the socket, and live-restore keeps containers on the old one, so Traefik stops
+# seeing changes and keeps routing to old IPs
+- name: Restart containers that talk to Docker after an upgrade
+  when: setup_apt_upgrade is changed
+  ansible.builtin.shell:
+    cmd: set -o pipefail && docker ps -q --filter volume=/var/run/docker.sock | xargs -r docker restart
+    executable: /bin/bash
+  changed_when: true
 
 - name: Install some packages (user-specified)
   ansible.builtin.package:
