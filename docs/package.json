@@ -11,8 +11,8 @@
   "license": "AGPL-3.0-only",
   "dependencies": {
     "@fontsource-variable/roboto-flex": "5.3.0",
-    "vitepress": "2.0.0-alpha.20",
-    "vue": "3.5.44"
+    "vitepress": "2.0.0-alpha.21",
+    "vue": "3.5.46"
   },
   "engines": {
     "node": "26.13.0"

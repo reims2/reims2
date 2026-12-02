@@ -13,7 +13,7 @@
 		not path /api/*
 		not path /docs/*
 		file {
-			try_files {path} /
+			try_files {path} /index.html
 		}
 	}
 	rewrite @try_files {file_match.relative}

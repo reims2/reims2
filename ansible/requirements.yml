@@ -3,16 +3,16 @@ roles:
   - name: geerlingguy.swap
     version: 2.2.0
   - name: geerlingguy.docker
-    version: 8.0.0
+    version: 8.0.1
 
 collections:
   - name: hifis.toolkit
-    version: 7.0.1
+    version: 7.1.0
   - name: devsec.hardening
     version: 11.0.0
   - name: community.general
-    version: 13.5.0
+    version: 13.5.1
   - name: community.docker
-    version: 5.4.0
+    version: 5.4.1
   - name: ansible.posix
     version: 2.2.2

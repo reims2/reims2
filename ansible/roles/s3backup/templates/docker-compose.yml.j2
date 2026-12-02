@@ -2,7 +2,7 @@
 
 services:
   backup:
-    image: offen/docker-volume-backup:v2.49.3@sha256:570a4bea8c19f824b22a4ce31e01afdf418a7bb616dcb17052f0a78b504ac54c
+    image: offen/docker-volume-backup:v2.50.2@sha256:c0d241667212b3a50f6820e8c5e195627f8648520dd41cc3304e1b4c8041f95b
     restart: unless-stopped
     environment:
       BACKUP_CRON_EXPRESSION: "0 */6 * * *"
