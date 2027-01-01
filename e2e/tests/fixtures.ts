@@ -60,7 +60,8 @@ export const test = base.extend<
   addedIds: async ({ api }, use) => {
     const ids: number[] = []
     await use(ids)
-    await Promise.all(ids.map((id) => api.put(`/api/glasses/${id}/dispense?reason=WRONGLY_ADDED`)))
+    // one by one, so the recently dispensed list keeps its order in the screenshots
+    for (const id of ids) await api.put(`/api/glasses/${id}/dispense?reason=WRONGLY_ADDED`)
   },
 
   page: async ({ page, addedIds }, use) => {
