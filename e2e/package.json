@@ -1,5 +1,5 @@
 {
-  "packageManager": "pnpm@12.15.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "format": "prettier . --write",
     "format:check": "prettier . --check",
@@ -13,7 +13,7 @@
     "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.1",
-    "@types/node": "26.6.5",
+    "@types/node": "26.6.12",
     "eslint": "10.13.0",
     "eslint-config-prettier": "10.1.8",
     "eslint-plugin-playwright": "2.12.1",
