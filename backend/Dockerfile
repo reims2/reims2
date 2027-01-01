@@ -1,4 +1,4 @@
-FROM eclipse-temurin:25.0.5.1_2-jdk-jammy@sha256:43d6f1775a0660b561c1c42edfdf8538a89672a040961acb3730c3ccc53c53de AS build
+FROM eclipse-temurin:25.0.5.1_2-jdk-jammy@sha256:511b1bc3d37a73f53a66a5bb38f15ec4564214eb4db3ecc3dad364352e7429e5 AS build
 
 WORKDIR /usr/src/app
 COPY .mvn/ .mvn
