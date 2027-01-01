@@ -37,7 +37,7 @@ test('Delete glasses', async ({ page, createGlasses }) => {
   const { sku } = await createGlasses()
   await lookUpSku(page, sku)
   await page.getByRole('button', { name: 'Delete' }).click()
-  await page.getByRole('combobox').first().click()
+  await page.getByRole('combobox').first().press('ArrowDown')
   await page.getByRole('option', { name: 'Not found in storage' }).click()
   await page.getByRole('button', { name: 'Confirm deletion' }).click()
   await expect(

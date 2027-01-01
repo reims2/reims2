@@ -35,7 +35,6 @@
             activator="parent"
             location="end"
             :text="`${item.title} needs an internet connection`"
-            :aria-label="`${item.title} needs an internet connection`"
           />
         </div>
       </template>
