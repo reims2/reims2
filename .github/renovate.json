@@ -20,7 +20,7 @@
     "dependencies"
   ],
   "automerge": true,
-  "platformAutomerge": true,
+  "platformAutomerge": false,
   "assignees": [
     "l3d00m"
   ],
@@ -78,8 +78,8 @@
         "@types/node",
         "pnpm",
         "corepack",
-        "maven",
-        "maven-wrapper"
+        "org.apache.maven:apache-maven",
+        "org.apache.maven.wrapper:maven-wrapper"
       ]
     },
     {
