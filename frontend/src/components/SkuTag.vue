@@ -28,12 +28,7 @@
         :color="scoreColor(score)"
         class="font-weight-bold"
       >
-        <v-tooltip
-          activator="parent"
-          location="bottom"
-          text="PhilScore, lower is better"
-          aria-label="PhilScore, lower is better"
-        />
+        <v-tooltip activator="parent" location="bottom" text="PhilScore, lower is better" />
         {{ score.toFixed(2) }}
       </v-chip>
       <span

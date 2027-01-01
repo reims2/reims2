@@ -9,7 +9,7 @@ test('Add and delete a user', async ({ page }, testInfo) => {
   const dialog = page.getByRole('dialog')
   await dialog.getByLabel('Username').fill(username)
   await dialog.getByLabel('Password').fill('e2e-password')
-  await dialog.getByRole('combobox').first().click()
+  await dialog.getByRole('combobox').first().press('ArrowDown')
   await page.getByRole('option', { name: 'ROLE_USER' }).click()
   await page.keyboard.press('Escape')
   await dialog.getByRole('button', { name: 'Save' }).click()

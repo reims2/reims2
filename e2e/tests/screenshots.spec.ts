@@ -66,7 +66,7 @@ test('edit and delete dialogs', async ({ page, createGlasses }) => {
   await page.getByRole('button', { name: 'Cancel' }).click()
 
   await page.getByRole('button', { name: 'Delete' }).click()
-  await page.getByRole('combobox').first().click()
+  await page.getByRole('combobox').first().press('ArrowDown')
   await page.getByRole('option', { name: 'Not found in storage' }).click()
   await expect(page.getByRole('button', { name: 'Confirm deletion' })).toBeVisible()
   await shoot(page, 'delete-dialog.png')

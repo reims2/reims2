@@ -11,7 +11,7 @@
     @click="sync"
   >
     {{ status.label }}
-    <v-tooltip activator="parent" location="end" aria-label="Sync details">
+    <v-tooltip activator="parent" location="end">
       <div v-if="glassesStore.pendingCount > 0">
         {{ glassesStore.pendingCount }} changes waiting to upload.
       </div>

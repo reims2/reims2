@@ -17,7 +17,7 @@
         class="d-flex flex-wrap align-center ga-3 text-body-small text-medium-emphasis text-capitalize"
       >
         <span v-for="key in factKeys" :key="key" class="d-inline-flex align-center ga-1">
-          <v-tooltip activator="parent" location="bottom" :aria-label="glassesMetaUIData[key].desc">
+          <v-tooltip activator="parent" location="bottom">
             {{ glassesMetaUIData[key].desc }}
           </v-tooltip>
           <v-icon size="16" :icon="glassesMetaUIData[key].icon" />
@@ -44,27 +44,17 @@
             :class="{ 'text-medium-emphasis': displayed[eye.key][field.key] === '0.00' }"
             style="min-width: 62px"
           >
-            <v-tooltip
-              activator="parent"
-              location="bottom"
-              :text="field.desc"
-              :aria-label="field.desc"
-            />
+            <v-tooltip activator="parent" location="bottom" :text="field.desc" />
             {{ displayed[eye.key][field.key] }}
           </td>
           <td class="text-right text-no-wrap pr-3" style="min-width: 68px">
             <template v-if="glasses[eye.key].cylinder !== 0">
-              <v-tooltip activator="parent" location="bottom" text="Axis" aria-label="Axis" />
+              <v-tooltip activator="parent" location="bottom" text="Axis" />
               × {{ displayed[eye.key].axis }}
             </template>
           </td>
           <td v-if="glasses.glassesType === 'multifocal'" class="text-no-wrap pl-2">
-            <v-tooltip
-              activator="parent"
-              location="bottom"
-              text="Addition (Add)"
-              aria-label="Addition (Add)"
-            />
+            <v-tooltip activator="parent" location="bottom" text="Addition (Add)" />
             <span class="text-label-medium text-medium-emphasis">Add</span>
             {{ displayed[eye.key].add }}
           </td>
